@@ -1,4 +1,4 @@
-DUCKDB_VERSION := "1.5.2"
+DUCKDB_VERSION := "1.5.3"
 
 install-tools:
   echo "Installing cargo-duckdb-ext-tools..."

@@ -402,10 +402,8 @@ fn try_g_prefix_shorthand(
 
     let rest = if let Some(rest) = lower.strip_prefix("game") {
         rest
-    } else if let Some(rest) = lower.strip_prefix('g') {
-        rest
     } else {
-        return None;
+        lower.strip_prefix('g')?
     };
 
     let mut rest = rest.trim_start();

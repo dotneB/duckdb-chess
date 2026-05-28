@@ -448,7 +448,8 @@ impl<'a> ChunkWriter<'a> {
     ) {
         let mut vector = self.output.flat_vector(column.index());
         if let Some(value) = value {
-            vector.as_mut_slice::<u32>()[row_idx] = value;
+            // SAFETY: Vector is freshly obtained from output chunk and row_idx is within bounds.
+            unsafe { vector.as_mut_slice::<u32>()[row_idx] = value };
         } else {
             vector.set_null(row_idx);
         }
@@ -462,7 +463,8 @@ impl<'a> ChunkWriter<'a> {
     ) {
         let mut vector = self.output.flat_vector(column.index());
         if let Some(value) = value {
-            vector.as_mut_slice::<duckdb_date>()[row_idx] = value;
+            // SAFETY: Vector is freshly obtained from output chunk and row_idx is within bounds.
+            unsafe { vector.as_mut_slice::<duckdb_date>()[row_idx] = value };
         } else {
             vector.set_null(row_idx);
         }
@@ -476,7 +478,8 @@ impl<'a> ChunkWriter<'a> {
     ) {
         let mut vector = self.output.flat_vector(column.index());
         if let Some(value) = value {
-            vector.as_mut_slice::<duckdb_time_tz>()[row_idx] = value;
+            // SAFETY: Vector is freshly obtained from output chunk and row_idx is within bounds.
+            unsafe { vector.as_mut_slice::<duckdb_time_tz>()[row_idx] = value };
         } else {
             vector.set_null(row_idx);
         }

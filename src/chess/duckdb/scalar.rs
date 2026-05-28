@@ -67,7 +67,8 @@ where
     let len = input.len();
     let input_vec = input.flat_vector(0);
     ensure_type(&input_vec, LogicalTypeId::Varchar, "input[0]")?;
-    let input_slice = input_vec.as_slice::<duckdb_string_t>();
+    // SAFETY: Called from within DuckDB scalar invoke; vector is valid for the chunk length.
+    let input_slice = unsafe { input_vec.as_slice::<duckdb_string_t>() };
     let mut output_vec = output.flat_vector();
     ensure_type(&output_vec, LogicalTypeId::Varchar, "output")?;
 
@@ -104,10 +105,12 @@ where
     let len = input.len();
     let input_vec = input.flat_vector(0);
     ensure_type(&input_vec, LogicalTypeId::Varchar, "input[0]")?;
-    let input_slice = input_vec.as_slice::<duckdb_string_t>();
+    // SAFETY: Called from within DuckDB scalar invoke; vector is valid for the chunk length.
+    let input_slice = unsafe { input_vec.as_slice::<duckdb_string_t>() };
     let mut output_vec = output.flat_vector();
     ensure_type(&output_vec, LogicalTypeId::Bigint, "output")?;
-    let output_slice = output_vec.as_mut_slice::<i64>();
+    // SAFETY: Called from within DuckDB scalar invoke; output vector is valid for the chunk length.
+    let output_slice = unsafe { output_vec.as_mut_slice::<i64>() };
 
     for (i, s) in input_slice.iter().take(len).enumerate() {
         if input_vec.row_is_null(i as u64) {
@@ -138,7 +141,8 @@ where
     let len = input.len();
     let input_vec = input.flat_vector(0);
     ensure_type(&input_vec, LogicalTypeId::Varchar, "input[0]")?;
-    let input_slice = input_vec.as_slice::<duckdb_string_t>();
+    // SAFETY: Called from within DuckDB scalar invoke; vector is valid for the chunk length.
+    let input_slice = unsafe { input_vec.as_slice::<duckdb_string_t>() };
     let mut output_vec = output.flat_vector();
     ensure_type(&output_vec, LogicalTypeId::UBigint, "output")?;
 
@@ -151,7 +155,8 @@ where
         // SAFETY: Row nullability is checked above.
         let val = unsafe { decode_duckdb_string(s) };
         match f(val.as_ref()) {
-            Some(v) => output_vec.as_mut_slice::<u64>()[i] = v,
+            // SAFETY: Called from within DuckDB scalar invoke; output vector is valid for the chunk length.
+            Some(v) => unsafe { output_vec.as_mut_slice::<u64>()[i] = v },
             None => output_vec.set_null(i),
         }
     }
@@ -174,8 +179,10 @@ where
     let input_vec_1 = input.flat_vector(1);
     ensure_type(&input_vec_0, LogicalTypeId::Varchar, "input[0]")?;
     ensure_type(&input_vec_1, LogicalTypeId::Varchar, "input[1]")?;
-    let input_slice_0 = input_vec_0.as_slice::<duckdb_string_t>();
-    let input_slice_1 = input_vec_1.as_slice::<duckdb_string_t>();
+    // SAFETY: Called from within DuckDB scalar invoke; vector is valid for the chunk length.
+    let input_slice_0 = unsafe { input_vec_0.as_slice::<duckdb_string_t>() };
+    // SAFETY: Called from within DuckDB scalar invoke; vector is valid for the chunk length.
+    let input_slice_1 = unsafe { input_vec_1.as_slice::<duckdb_string_t>() };
     let mut output_vec = output.flat_vector();
     ensure_type(&output_vec, LogicalTypeId::Boolean, "output")?;
 
@@ -194,7 +201,8 @@ where
         let left = unsafe { decode_duckdb_string(left_s) };
         // SAFETY: Both input rows are checked non-NULL above.
         let right = unsafe { decode_duckdb_string(right_s) };
-        output_vec.as_mut_slice::<bool>()[i] = f(left.as_ref(), right.as_ref());
+        // SAFETY: Called from within DuckDB scalar invoke; output vector is valid for the chunk length.
+        unsafe { output_vec.as_mut_slice::<bool>()[i] = f(left.as_ref(), right.as_ref()) };
     }
 
     Ok(())
@@ -214,7 +222,8 @@ where
     let len = input.len();
     let input_vec = input.flat_vector(0);
     ensure_type(&input_vec, LogicalTypeId::Varchar, "input[0]")?;
-    let input_slice = input_vec.as_slice::<duckdb_string_t>();
+    // SAFETY: Called from within DuckDB scalar invoke; vector is valid for the chunk length.
+    let input_slice = unsafe { input_vec.as_slice::<duckdb_string_t>() };
     let max_arg_vec = if input.num_columns() > 1 {
         Some(input.flat_vector(1))
     } else {
@@ -223,7 +232,7 @@ where
     if let Some(vec) = &max_arg_vec {
         ensure_type(vec, LogicalTypeId::Bigint, "input[1]")?;
     }
-    let max_arg_slice = max_arg_vec.as_ref().map(|v| v.as_slice::<i64>());
+    let max_arg_slice = max_arg_vec.as_ref().map(|v| unsafe { v.as_slice::<i64>() });
 
     let mut output_vec = output.flat_vector();
     ensure_type(&output_vec, LogicalTypeId::Varchar, "output")?;
