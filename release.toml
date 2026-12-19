@@ -1,0 +1,11 @@
+# cargo-release configuration.
+# This crate is distributed as a DuckDB loadable extension, not via crates.io
+# (the name "chess" belongs to an unrelated crate), so publishing is disabled
+# here and permanently in Cargo.toml (`publish = false`).
+# Release flow: `just cut-release <level>` bumps the version, commits, tags
+# v<version> and pushes; the tag-triggered Release workflow then gates on CI
+# and publishes GitHub release assets with auto-generated notes.
+publish = false
+allow-branch = ["main"]
+pre-release-commit-message = "chore: release {{version}}"
+tag-message = "chore: release {{version}}"

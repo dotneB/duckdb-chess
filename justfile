@@ -10,8 +10,17 @@ install-hooks:
   git config core.hooksPath .githooks
   @echo "Git hooks installed (commit-msg: conventional titles, pre-push: just check)."
 
+# Preview a release without executing it (dry-run is cargo-release's default)
+release-preview level:
+  cargo release {{ level }}
+
+# Cut a release: bump version, commit, annotated tag, push (see release.toml)
+cut-release level:
+  cargo release {{ level }} --execute
+
 debug:
   cargo duckdb-ext build -d v{{ DUCKDB_VERSION }}
+
 
 release:
   cargo duckdb-ext build -d v{{ DUCKDB_VERSION }} -- --release
