@@ -16,8 +16,33 @@ env:
   DUCKDB_SLT_PINNED_VERSION: "@0.1.10"
 
 jobs:
+  check:
+    name: Check release tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Match the tag to the crate version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')
+          if [[ "${TAG}" != "v${version}" ]]; then
+            echo "::error::Tag ${TAG} does not match Cargo.toml version ${version}"
+            exit 1
+          fi
+
+  ci:
+    name: CI gate
+    needs: check
+    uses: ./.github/workflows/ci.yml
+
   build:
     name: Build ${{ matrix.target }}
+    needs: ci
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: true
@@ -87,12 +112,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           pattern: ${{ env.EXTENSION_NAME }}-*
           path: artifacts
@@ -110,14 +135,8 @@ jobs:
           done
           ls -la release_assets/
 
-      - name: Install git-cliff
-        uses: taiki-e/install-action@git-cliff
-
-      - name: Generate changelog
-        run: git-cliff --latest --strip header > "$RUNNER_TEMP/release-notes.md"
-
       - name: Publish Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ github.ref_name }}" --target "${{ github.sha }}" --title "${{ github.ref_name }}" --notes-file "$RUNNER_TEMP/release-notes.md" release_assets/*
+          gh release create "${{ github.ref_name }}" --target "${{ github.sha }}" --title "${{ github.ref_name }}" --generate-notes release_assets/*

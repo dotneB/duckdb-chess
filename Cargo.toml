@@ -3,6 +3,9 @@ name = "chess"
 version = "0.6.2"
 edition = "2024"
 rust-version = "1.89"
+# Distributed as a DuckDB loadable extension via community-extensions.hub;
+# the crates.io name "chess" is taken by an unrelated crate.
+publish = false
 
 [lib]
 crate-type = ["cdylib"]

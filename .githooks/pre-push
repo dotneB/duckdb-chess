@@ -2,4 +2,20 @@
 # Run fmt + clippy before pushing. Install with: just install-hooks
 set -eu
 cd "$(git rev-parse --show-toplevel)"
-exec just check
+
+cargo fmt --check
+
+# On Windows without Visual Studio Build Tools, `link.exe` may resolve to the
+# BusyBox/GNU hardlink applet instead of the MSVC linker, which makes clippy
+# fail while linking build scripts. Detect that and skip clippy locally;
+# CI (windows-latest, with MSVC) still runs it in full.
+case "$(uname -s 2>/dev/null || echo unknown)" in
+MINGW* | MSYS* | CYGWIN*)
+    if ! link --help 2>&1 | grep -q "Incremental Linker"; then
+        echo "pre-push: skipping clippy (no MSVC linker found); CI will run clippy." >&2
+        exit 0
+    fi
+    ;;
+esac
+
+cargo clippy -- -D warnings

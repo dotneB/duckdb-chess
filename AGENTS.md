@@ -16,6 +16,11 @@ Build / lint / test commands (golden paths)
 - Tests:
   - Debug (unit + SQLLogicTest): `just test`
   - Release (unit + SQLLogicTest): `just test-release`
+- Cut a release: `just release-preview <patch|minor|major>` (dry-run), then
+  `just cut-release <level>` — cargo-release bump + annotated tag + push.
+  Publishing (CI gate, 5-target assets, GitHub auto-notes) happens in the
+  tag-triggered Release workflow. This crate is never published to crates.io
+  (`publish = false`); distribution is via duckdb-community-extensions.
 
 
 Running a single test
