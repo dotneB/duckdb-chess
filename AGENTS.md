@@ -46,6 +46,17 @@ Runtime / local loading
   - `LOAD './target/release/chess.duckdb_extension';`
 
 
+Commits & PRs
+
+- Main is ruleset-protected: changes land via PR, squash-merged. No direct pushes.
+- Commit and PR titles MUST be Conventional Commits (`feat:`, `fix:`, `chore:`, …) —
+  enforced locally by `.githooks/commit-msg` (install once: `just install-hooks`)
+  and in CI by the PR-title workflow. Never bypass with `--no-verify`.
+- Label PRs by **user impact** (drives GitHub auto-generated release notes):
+  `enhancement` = features, `bug` = fixes, `documentation` = docs.
+  Pure-internal PRs get `chore`/`ci` and are excluded from release notes.
+- The PR title becomes the squash commit title, so write it as the changelog entry.
+
 Code map
 
 - Extension entrypoint / registration: `src/chess/mod.rs`

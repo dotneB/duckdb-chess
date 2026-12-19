@@ -1,0 +1,21 @@
+# GitHub auto-generated release notes categories.
+# PRs are categorized by label; label by user impact, not by commit type.
+# Pure-internal PRs labeled chore/ci are excluded from the notes.
+changelog:
+  exclude:
+    labels:
+      - chore
+      - ci
+  categories:
+    - title: "🚀 Features"
+      labels:
+        - enhancement
+    - title: "🐛 Bug fixes"
+      labels:
+        - bug
+    - title: "📚 Documentation"
+      labels:
+        - documentation
+    - title: Other changes
+      labels:
+        - "*"

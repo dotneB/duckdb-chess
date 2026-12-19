@@ -1,0 +1,6 @@
+#!/bin/sh
+# Reject non-conventional commit titles. Install with: just install-hooks
+set -eu
+hooks_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+title=$(head -n 1 "$1")
+exec sh "$hooks_dir/../scripts/check-conventional.sh" "$title"
