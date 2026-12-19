@@ -3,18 +3,11 @@
 name: CI
 
 on:
+  # No paths-ignore: the main ruleset requires these checks on every PR,
+  # so CI must run even for docs-only changes.
   push:
     branches: [ main ]
-    paths-ignore: &docs_ignore
-      - 'README*'
-      - 'docs/**'
-      - '**/*.md'
-      - 'CHANGELOG*'
-      - 'LICENSE*'
-      - '.github/ISSUE_TEMPLATE/**'
-      - '.github/PULL_REQUEST_TEMPLATE*'
   pull_request:
-    paths-ignore: *docs_ignore
   workflow_call:
 
 concurrency:
