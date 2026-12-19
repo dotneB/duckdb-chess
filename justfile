@@ -1,4 +1,9 @@
-DUCKDB_VERSION := "1.5.3"
+DUCKDB_VERSION := "2.0.1"
+# C API version pinned in the extension metadata (-a). DuckDB 2.0's loader
+# requires either the v2 entrypoint (duckdb-neo) or an explicit V1 C API pin;
+# this extension is built on the classic duckdb-rs V1 API, so pin v1.5.6
+# (the last 1.5.x C API) for all 2.x targets.
+DUCKDB_CAPI_VERSION := "1.5.6"
 
 install-tools:
   echo "Installing cargo-duckdb-ext-tools..."
@@ -19,11 +24,10 @@ cut-release level:
   cargo release {{ level }} --execute
 
 debug:
-  cargo duckdb-ext build -d v{{ DUCKDB_VERSION }}
-
+  cargo duckdb-ext build -a v{{ DUCKDB_CAPI_VERSION }}
 
 release:
-  cargo duckdb-ext build -d v{{ DUCKDB_VERSION }} -- --release
+  cargo duckdb-ext build -a v{{ DUCKDB_CAPI_VERSION }} -- --release
 
 test: debug
   echo "Running cargo tests..."

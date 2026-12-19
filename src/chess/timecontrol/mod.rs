@@ -20,7 +20,7 @@ pub struct ChessTimecontrolNormalizeScalar;
 impl VScalar for ChessTimecontrolNormalizeScalar {
     type State = ();
 
-    unsafe fn invoke(
+    fn invoke(
         _state: &Self::State,
         input: &mut DataChunkHandle,
         output: &mut dyn WritableVector,
@@ -46,7 +46,7 @@ pub struct ChessTimecontrolJsonScalar;
 impl VScalar for ChessTimecontrolJsonScalar {
     type State = ();
 
-    unsafe fn invoke(
+    fn invoke(
         _state: &Self::State,
         input: &mut DataChunkHandle,
         output: &mut dyn WritableVector,
@@ -85,7 +85,7 @@ pub struct ChessTimecontrolCategoryScalar;
 impl VScalar for ChessTimecontrolCategoryScalar {
     type State = ();
 
-    unsafe fn invoke(
+    fn invoke(
         _state: &Self::State,
         input: &mut DataChunkHandle,
         output: &mut dyn WritableVector,
