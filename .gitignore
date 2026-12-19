@@ -21,3 +21,4 @@ duckdb_unittest_tempdir
 *.duckdb
 *.csv
 WORKBENCH.*
+/benches/
