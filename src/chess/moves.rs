@@ -28,7 +28,7 @@ pub struct ChessMovesJsonScalar;
 impl VScalar for ChessMovesJsonScalar {
     type State = ();
 
-    unsafe fn invoke(
+    fn invoke(
         _state: &Self::State,
         input: &mut DataChunkHandle,
         output: &mut dyn WritableVector,
@@ -211,7 +211,7 @@ pub struct ChessFenEpdScalar;
 impl VScalar for ChessFenEpdScalar {
     type State = ();
 
-    unsafe fn invoke(
+    fn invoke(
         _state: &Self::State,
         input: &mut DataChunkHandle,
         output: &mut dyn WritableVector,
@@ -238,7 +238,7 @@ pub struct ChessPlyCountScalar;
 impl VScalar for ChessPlyCountScalar {
     type State = ();
 
-    unsafe fn invoke(
+    fn invoke(
         _state: &Self::State,
         input: &mut DataChunkHandle,
         output: &mut dyn WritableVector,
@@ -376,7 +376,7 @@ fn movetext_final_zobrist_hash(movetext: &str) -> Option<u64> {
 impl VScalar for ChessMovesHashScalar {
     type State = ();
 
-    unsafe fn invoke(
+    fn invoke(
         _state: &Self::State,
         input: &mut DataChunkHandle,
         output: &mut dyn WritableVector,
@@ -398,7 +398,7 @@ pub struct ChessMovesSubsetScalar;
 impl VScalar for ChessMovesSubsetScalar {
     type State = ();
 
-    unsafe fn invoke(
+    fn invoke(
         _state: &Self::State,
         input: &mut DataChunkHandle,
         output: &mut dyn WritableVector,

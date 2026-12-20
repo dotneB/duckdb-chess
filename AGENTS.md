@@ -17,10 +17,15 @@ Build / lint / test commands (golden paths)
   - Debug (unit + SQLLogicTest): `just test`
   - Release (unit + SQLLogicTest): `just test-release`
 - Cut a release: `just release-preview <patch|minor|major>` (dry-run), then
-  `just cut-release <level>` — cargo-release bump + annotated tag + push.
+  `just cut-release <level>` — prepares the bump commit + tag locally
+  (`push = false`; the main ruleset blocks direct pushes). Put the commit on
+  branch `release-v<version>`, open a `chore: release <version>` PR, squash-merge,
+  then `git tag -a v<version>` on the merge commit and push the tag.
   Publishing (CI gate, 5-target assets, GitHub auto-notes) happens in the
   tag-triggered Release workflow. This crate is never published to crates.io
   (`publish = false`); distribution is via duckdb-community-extensions.
+  Builds for DuckDB 2.x must pass `-a v1.5.6` (see DUCKDB_CAPI_VERSION in
+  justfile) so the 2.0 loader accepts the V1 entrypoint.
 
 
 Running a single test
