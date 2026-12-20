@@ -114,7 +114,7 @@ jobs:
         run: cargo binstall duckdb-slt${{ env.DUCKDB_SLT_PINNED_VERSION }} --locked --force
 
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: ${{ env.EXTENSION_NAME }}-linux_amd64
 
