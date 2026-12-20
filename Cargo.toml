@@ -1,6 +1,6 @@
 [package]
 name = "chess"
-version = "0.6.2"
+version = "0.7.0"
 edition = "2024"
 rust-version = "1.89"
 # Distributed as a DuckDB loadable extension via community-extensions.hub;
